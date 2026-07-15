@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Text;
 using GroupDocs.Annotation.Models;
 using GroupDocs.Annotation.Options;
 using GroupDocs.Mcp.Core;
@@ -70,18 +69,7 @@ public static class AddReplyTool
         }
         catch (Exception ex)
         {
-            return FormatException(ex, resolved.FileName, annotationId);
+            return ToolError.Format("Reply add", resolved.FileName, ex, $" (annotationId: {annotationId})");
         }
-    }
-
-    private static string FormatException(Exception ex, string fileName, int annotationId)
-    {
-        var sb = new StringBuilder();
-        sb.Append($"Reply add failed for '{fileName}' (annotationId: {annotationId}): ");
-        sb.Append($"{ex.GetType().FullName}: {ex.Message}");
-        var inner = ex.InnerException;
-        for (int depth = 0; inner != null && depth < 5; depth++, inner = inner.InnerException)
-            sb.Append($" | inner({depth}): {inner.GetType().FullName}: {inner.Message}");
-        return sb.ToString();
     }
 }
