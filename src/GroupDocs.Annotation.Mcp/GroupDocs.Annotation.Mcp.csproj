@@ -57,11 +57,17 @@
     <PackageReference Include="GroupDocs.Annotation" Version="$(GroupDocsAnnotation)" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="$(MicrosoftExtensionsHosting)" />
     <PackageReference Include="ModelContextProtocol" Version="$(ModelContextProtocol)" />
-    <!-- SkiaSharp: GroupDocs.Annotation 25.11.0 pins managed SkiaSharp 3.119.0 but
-         transitively pulls the old 2.80.1 NativeAssets.Linux.NoDependencies, which
-         is ABI-incompatible with managed 3.x. Pin BOTH packages to matching 3.119.4
-         so the Linux runtime resolves libSkiaSharp.so from the 3.x native asset.
-         Re-evaluate when the engine bumps its transitive. -->
+    <!-- The 26.6.0 engine (GroupDocs.Annotation.Net80) transitively pulls
+         Microsoft.NETCore.Jit 1.0.2 (via Microsoft.NETCore.Portable.Compatibility),
+         flagged by NuGet audit as NU1903 high-severity (GHSA-xcvr-qv8h-m7xw).
+         Override to the patched 1.0.x servicing release to restore 0 warnings.
+         Re-evaluate when the engine updates its transitive. -->
+    <PackageReference Include="Microsoft.NETCore.Jit" Version="1.0.18" />
+    <!-- SkiaSharp: GroupDocs.Annotation 26.6.0 (Aspose.Drawing backend) now pulls a
+         consistent SkiaSharp 3.119.0 native-asset set, so the old 2.80.1 ABI mismatch
+         is resolved. We keep BOTH packages pinned one patch higher (3.119.4) so the
+         Linux runtime resolves a patched libSkiaSharp.so; the pin is otherwise
+         redundant now and can be dropped in a future pass. -->
     <PackageReference Include="SkiaSharp" Version="$(SkiaSharp)" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="$(SkiaSharpNativeAssetsLinux)" />
   </ItemGroup>
