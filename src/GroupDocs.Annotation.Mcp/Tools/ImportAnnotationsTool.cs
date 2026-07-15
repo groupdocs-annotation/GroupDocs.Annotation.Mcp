@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Text;
 using GroupDocs.Annotation.Options;
 using GroupDocs.Mcp.Core;
 using GroupDocs.Mcp.Core.Licensing;
@@ -74,18 +73,7 @@ public static class ImportAnnotationsTool
         }
         catch (Exception ex)
         {
-            return FormatException(ex, resolved.FileName, resolvedSource.FileName);
+            return ToolError.Format("Annotation import", resolved.FileName, ex, $" (source: '{resolvedSource.FileName}')");
         }
-    }
-
-    private static string FormatException(Exception ex, string fileName, string sourceName)
-    {
-        var sb = new StringBuilder();
-        sb.Append($"Annotation import failed for '{fileName}' (source: '{sourceName}'): ");
-        sb.Append($"{ex.GetType().FullName}: {ex.Message}");
-        var inner = ex.InnerException;
-        for (int depth = 0; inner != null && depth < 5; depth++, inner = inner.InnerException)
-            sb.Append($" | inner({depth}): {inner.GetType().FullName}: {inner.Message}");
-        return sb.ToString();
     }
 }
