@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "description": "MCP server for GroupDocs.Annotation — add, list, update, remove document annotations via AI agents.",
   "name": "io.github.groupdocs-annotation/groupdocs-annotation-mcp",
-  "version": "26.5.0",
+  "version": "26.7.0",
   "packages": [
     {
       "registryType": "nuget",
       "registryBaseUrl": "https://api.nuget.org/v3/index.json",
       "identifier": "GroupDocs.Annotation.Mcp",
-      "version": "26.5.0",
+      "version": "26.7.0",
       "transport": {
         "type": "stdio"
       },
