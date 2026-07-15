@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Text;
 using System.Text.Json;
 using GroupDocs.Annotation.Models.AnnotationModels.Interfaces.Properties;
 using GroupDocs.Annotation.Options;
@@ -65,18 +64,7 @@ public static class GetAnnotationsTool
         }
         catch (Exception ex)
         {
-            return FormatException(ex, resolved.FileName);
+            return ToolError.Format("Annotation lookup", resolved.FileName, ex);
         }
-    }
-
-    private static string FormatException(Exception ex, string fileName)
-    {
-        var sb = new StringBuilder();
-        sb.Append($"Annotation lookup failed for '{fileName}': ");
-        sb.Append($"{ex.GetType().FullName}: {ex.Message}");
-        var inner = ex.InnerException;
-        for (int depth = 0; inner != null && depth < 5; depth++, inner = inner.InnerException)
-            sb.Append($" | inner({depth}): {inner.GetType().FullName}: {inner.Message}");
-        return sb.ToString();
     }
 }

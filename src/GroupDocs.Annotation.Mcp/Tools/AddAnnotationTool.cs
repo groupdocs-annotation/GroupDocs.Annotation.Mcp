@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Text;
 using GroupDocs.Annotation.Models;
 using GroupDocs.Annotation.Models.AnnotationModels;
 using GroupDocs.Annotation.Options;
@@ -66,7 +65,7 @@ public static class AddAnnotationTool
         {
             // Pitfall #18 — surface the underlying engine exception with a descriptive prefix
             // instead of letting it bubble to MCP's generic "An error occurred invoking 'add_annotation'".
-            return FormatException(ex, resolved.FileName, type);
+            return ToolError.Format("Annotation", resolved.FileName, ex, $" (type: '{type}')");
         }
     }
 
@@ -85,15 +84,4 @@ public static class AddAnnotationTool
 
     private static List<Point> BoxToPoints(int x, int y, int width, int height) =>
         [new Point(x, y), new Point(x + width, y), new Point(x, y + height), new Point(x + width, y + height)];
-
-    private static string FormatException(Exception ex, string fileName, string type)
-    {
-        var sb = new StringBuilder();
-        sb.Append($"Annotation failed for '{fileName}' (type: '{type}'): ");
-        sb.Append($"{ex.GetType().FullName}: {ex.Message}");
-        var inner = ex.InnerException;
-        for (int depth = 0; inner != null && depth < 5; depth++, inner = inner.InnerException)
-            sb.Append($" | inner({depth}): {inner.GetType().FullName}: {inner.Message}");
-        return sb.ToString();
-    }
 }
