@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Text;
 using GroupDocs.Annotation.Models;
 using GroupDocs.Annotation.Models.AnnotationModels.Interfaces.Properties;
 using GroupDocs.Annotation.Options;
@@ -79,18 +78,7 @@ public static class UpdateAnnotationTool
         }
         catch (Exception ex)
         {
-            return FormatException(ex, resolved.FileName, id);
+            return ToolError.Format("Annotation update", resolved.FileName, ex, $" (id: {id})");
         }
-    }
-
-    private static string FormatException(Exception ex, string fileName, int id)
-    {
-        var sb = new StringBuilder();
-        sb.Append($"Annotation update failed for '{fileName}' (id: {id}): ");
-        sb.Append($"{ex.GetType().FullName}: {ex.Message}");
-        var inner = ex.InnerException;
-        for (int depth = 0; inner != null && depth < 5; depth++, inner = inner.InnerException)
-            sb.Append($" | inner({depth}): {inner.GetType().FullName}: {inner.Message}");
-        return sb.ToString();
     }
 }

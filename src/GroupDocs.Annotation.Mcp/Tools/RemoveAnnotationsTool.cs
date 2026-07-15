@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Text;
 using GroupDocs.Annotation.Options;
 using GroupDocs.Mcp.Core;
 using GroupDocs.Mcp.Core.Licensing;
@@ -72,7 +71,7 @@ public static class RemoveAnnotationsTool
         }
         catch (Exception ex)
         {
-            return FormatException(ex, resolved.FileName);
+            return ToolError.Format("Annotation removal", resolved.FileName, ex);
         }
     }
 
@@ -81,15 +80,4 @@ public static class RemoveAnnotationsTool
            .Select(s => int.TryParse(s, out var id) ? id : -1)
            .Where(id => id >= 0)
            .ToList();
-
-    private static string FormatException(Exception ex, string fileName)
-    {
-        var sb = new StringBuilder();
-        sb.Append($"Annotation removal failed for '{fileName}': ");
-        sb.Append($"{ex.GetType().FullName}: {ex.Message}");
-        var inner = ex.InnerException;
-        for (int depth = 0; inner != null && depth < 5; depth++, inner = inner.InnerException)
-            sb.Append($" | inner({depth}): {inner.GetType().FullName}: {inner.Message}");
-        return sb.ToString();
-    }
 }
