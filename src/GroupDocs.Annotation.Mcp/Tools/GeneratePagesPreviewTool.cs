@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Text;
 using GroupDocs.Annotation.Options;
 using GroupDocs.Mcp.Core;
 using GroupDocs.Mcp.Core.Licensing;
@@ -86,7 +85,7 @@ public static class GeneratePagesPreviewTool
         {
             return new CallToolResult
             {
-                Content = [new TextContentBlock { Text = FormatException(ex, resolved.FileName) }],
+                Content = [new TextContentBlock { Text = ToolError.Format("Preview generation", resolved.FileName, ex) }],
                 IsError = true,
             };
         }
@@ -109,16 +108,5 @@ public static class GeneratePagesPreviewTool
                 yield return n;
             }
         }
-    }
-
-    private static string FormatException(Exception ex, string fileName)
-    {
-        var sb = new StringBuilder();
-        sb.Append($"Preview generation failed for '{fileName}': ");
-        sb.Append($"{ex.GetType().FullName}: {ex.Message}");
-        var inner = ex.InnerException;
-        for (int depth = 0; inner != null && depth < 5; depth++, inner = inner.InnerException)
-            sb.Append($" | inner({depth}): {inner.GetType().FullName}: {inner.Message}");
-        return sb.ToString();
     }
 }
