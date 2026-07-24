@@ -9,6 +9,14 @@
     }
   ],
   "servers": {
+    "groupdocs-annotation": {
+      "type": "stdio",
+      "command": "dnx",
+      "args": ["GroupDocs.Annotation.Mcp", "--yes"],
+      "env": {
+        "GROUPDOCS_MCP_STORAGE_PATH": "${input:storage_path}"
+      }
+    },
     "groupdocs-annotation-dev": {
       "type": "stdio",
       "command": "dotnet",

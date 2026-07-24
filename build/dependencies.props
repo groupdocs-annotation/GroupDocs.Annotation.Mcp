@@ -24,7 +24,7 @@
   </PropertyGroup>
 
   <PropertyGroup Label="Package Versions">
-    <GroupDocsAnnotationMcp>26.7.2</GroupDocsAnnotationMcp>
+    <GroupDocsAnnotationMcp>26.7.3</GroupDocsAnnotationMcp>
   </PropertyGroup>
 
   <PropertyGroup Label="External Dependency Versions">
