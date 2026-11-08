@@ -64,7 +64,7 @@ docker/
 - `GroupDocs.Annotation` — the annotation engine
 - `ModelContextProtocol` — MCP SDK for .NET
 - `Microsoft.Extensions.Hosting` — host builder for the stdio server
-- `SkiaSharp` + `SkiaSharp.NativeAssets.Linux.NoDependencies` — pinned explicitly to matching `3.119.4`. The engine pulls managed SkiaSharp 3.x but transitively pulls the old 2.x NativeAssets, which is ABI-incompatible. The explicit pin keeps the Linux runtime resolution coherent. Re-evaluate when the engine bumps its transitive.
+- `SkiaSharp` — not pinned since engine 26.10.0: GroupDocs.Annotation now depends on a consistent SkiaSharp 4.152.1 set (managed + Linux/macOS/Win32 natives). Do not add a 3.x pin back, it would be a downgrade (NU1605).
 
 ## Commands you can run
 
@@ -104,7 +104,7 @@ The following cross-product pitfalls were addressed at clone time and are alread
 
 ## Native-deps note
 
-On Linux, `System.Drawing.Common` (used by the engine to rasterise annotated pages and previews) requires `libgdiplus` + `libfontconfig1`. Because the engine renders text glyphs (annotation messages, baked-in comment text), `ttf-mscorefonts-installer` is also installed (with the debconf EULA accept + `fc-cache`) so Arial / Times New Roman etc. are discoverable. The `System.Drawing.EnableUnixSupport` runtime host config option is set in the csproj. `SkiaSharp.NativeAssets.Linux.NoDependencies` IS pinned at the csproj level (matching managed `SkiaSharp 3.119.4`) to override the engine's transitive 2.80.1 native asset, which is ABI-incompatible with managed Skia 3.x.
+On Linux, `System.Drawing.Common` (used by the engine to rasterise annotated pages and previews) requires `libgdiplus` + `libfontconfig1`. Because the engine renders text glyphs (annotation messages, baked-in comment text), `ttf-mscorefonts-installer` is also installed (with the debconf EULA accept + `fc-cache`) so Arial / Times New Roman etc. are discoverable. The `System.Drawing.EnableUnixSupport` runtime host config option is set in the csproj. `SkiaSharp.NativeAssets.Linux.NoDependencies` comes transitively from the engine (4.152.1, same version as managed SkiaSharp), so no csproj-level pin is needed.
 
 ## House rules
 
