@@ -57,13 +57,13 @@
     <PackageReference Include="GroupDocs.Annotation" Version="$(GroupDocsAnnotation)" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="$(MicrosoftExtensionsHosting)" />
     <PackageReference Include="ModelContextProtocol" Version="$(ModelContextProtocol)" />
-    <!-- The engine (GroupDocs.Annotation.Net80, still true for 26.10.0) transitively pulls
+    <!-- The engine (GroupDocs.Annotation.Net100, still true for 26.12.0) transitively pulls
          Microsoft.NETCore.Jit 1.0.2 (via Microsoft.NETCore.Portable.Compatibility),
          flagged by NuGet audit as NU1903 high-severity (GHSA-xcvr-qv8h-m7xw).
          Override to the patched 1.0.x servicing release to restore 0 warnings.
          Re-evaluate when the engine updates its transitive. -->
     <PackageReference Include="Microsoft.NETCore.Jit" Version="1.0.18" />
-    <!-- SkiaSharp is no longer pinned here: GroupDocs.Annotation 26.10.0 depends on a
+    <!-- SkiaSharp is no longer pinned here: GroupDocs.Annotation 26.10.0+ depends on a
          consistent SkiaSharp 4.152.1 set (managed + Linux/macOS/Win32 natives), so the
          transitive resolution is coherent on every platform. A 3.x pin would now be a
          downgrade (NU1605). -->
@@ -72,9 +72,10 @@
   <ItemGroup>
     <!-- GroupDocs.Annotation processes images, Office documents, and PDFs via
          System.Drawing.Common; GeneratePagesPreview rasterises pages onto PNGs.
-         On non-Windows that throws PlatformNotSupportedException unless this flag
-         is set. Pair with libgdiplus + libfontconfig1 + ttf-mscorefonts-installer
-         in docker/Dockerfile so glyph rendering succeeds on Linux. -->
+         System.Drawing.Common 7+ ignores this switch and throws
+         PlatformNotSupportedException on Linux and macOS (engine 26.11/26.12 pull 8.0.0/9.0.3),
+         so page previews currently work on Windows hosts only. The switch is kept for
+         engines that still load an older System.Drawing.Common. -->
     <RuntimeHostConfigurationOption Include="System.Drawing.EnableUnixSupport" Value="true" />
   </ItemGroup>
 
