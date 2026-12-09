@@ -8,6 +8,8 @@
   "ghcrImage": "ghcr.io/groupdocs-annotation/annotation-net-mcp",
   "dockerHubImage": "groupdocs/annotation-net-mcp",
   "testsRepo": "groupdocs-annotation/GroupDocs.Annotation.Mcp.Tests",
+  "sourceUrl": "https://github.com/groupdocs-annotation/GroupDocs.Annotation.Mcp",
+  "defaultBranch": "master",
   "command": "dnx",
   "args": ["GroupDocs.Annotation.Mcp", "--yes"],
   "env": {

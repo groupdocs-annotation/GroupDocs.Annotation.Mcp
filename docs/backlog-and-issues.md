@@ -4,7 +4,7 @@ Running list of ideas, planned work, and known limitations for the
 GroupDocs.Annotation MCP server. Grouped by topic. Terse on purpose — each line is
 a ticket, not an essay. `[ ]` = open, `[x]` = shipped (kept for context).
 
-**Current surface (26.12.0):** `add_annotation`, `get_annotations`, `update_annotation`,
+**Current surface (26.12.1):** `add_annotation`, `get_annotations`, `update_annotation`,
 `remove_annotations`, `add_reply`, `remove_replies`, `export_annotations`, `import_annotations`,
 `generate_pages_preview`, `get_document_info`.
 

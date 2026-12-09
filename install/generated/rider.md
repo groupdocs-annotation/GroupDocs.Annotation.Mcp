@@ -17,4 +17,4 @@ Settings -> Tools -> AI Assistant -> Model Context Protocol (MCP) -> Add. Choose
 ```
 
 An empty `GROUPDOCS_LICENSE_PATH` runs in evaluation mode. Pin a version by
-replacing `GroupDocs.Annotation.Mcp` with `GroupDocs.Annotation.Mcp@26.12.0`.
+replacing `GroupDocs.Annotation.Mcp` with `GroupDocs.Annotation.Mcp@26.12.1`.

@@ -36,7 +36,8 @@ LABEL org.opencontainers.image.title="GroupDocs.Annotation.Mcp" \
       org.opencontainers.image.description="MCP server exposing GroupDocs.Annotation for .NET as AI-callable tools (AddAnnotation, GetAnnotations, UpdateAnnotation, RemoveAnnotations, AddReply, RemoveReplies, ImportAnnotations, ExportAnnotations, GetDocumentInfo, GeneratePagesPreview) for Claude, Cursor, GitHub Copilot, and other MCP agents." \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.source="https://github.com/groupdocs-annotation/GroupDocs.Annotation.Mcp" \
-      org.opencontainers.image.url="https://www.nuget.org/packages/GroupDocs.Annotation.Mcp" \
+      org.opencontainers.image.url="https://products.groupdocs.com/annotation/mcp/" \
+      org.opencontainers.image.documentation="https://docs.groupdocs.com/annotation/mcp/" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.vendor="Aspose Pty Ltd"
 
