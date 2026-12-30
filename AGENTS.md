@@ -43,6 +43,7 @@ src/                                                       ← all projects + sl
       ExportAnnotationsTool.cs                             ← [McpServerTool] — ExportAnnotations
       GetDocumentInfoTool.cs                               ← [McpServerTool] — GetDocumentInfo
       GeneratePagesPreviewTool.cs                          ← [McpServerTool] — GeneratePagesPreview
+      InPlaceEdit.cs                                       ← used by the five tools that save over the file they have read
     .mcp/
       server.json                                          ← NuGet.org reads this to generate mcp.json snippet
     GroupDocs.Annotation.Mcp.csproj                        ← PackageType=McpServer + ToolCommandName
@@ -110,7 +111,7 @@ On Linux, `System.Drawing.Common` (used by the engine to rasterise annotated pag
 
 1. **Tools must have rich `[Description("...")]` strings** — these are what AI agents read via the MCP protocol. Write them as task-oriented sentences, not method-signature summaries. Always include: supported formats, response shape, failure prefix.
 2. **Never add new env vars beyond** `GROUPDOCS_MCP_STORAGE_PATH`, `GROUPDOCS_MCP_OUTPUT_PATH`, `GROUPDOCS_LICENSE_PATH` without updating `server.json`, `docker-compose.yml`, and `README.md` together.
-3. **Tests use xUnit + Moq** — mock `IFileResolver`, `IFileStorage`, `ILicenseManager`, `OutputHelper`.
+3. **Tests use xUnit + Moq** — mock `IFileResolver`, `IFileStorage`, `ILicenseManager`, `OutputHelper`. The exception is `InPlaceEditTests`: it uses the real storage and the real engine, because a mocked storage cannot show that a file is still open when it is written.
 4. **Changelog entries required** — any PR that changes behaviour adds `changelog/NNN-slug.md`.
 5. **Do not edit `obj/` or `build_out/`** — build artifacts.
 6. **Target framework is `net10.0` only** — required by `dnx` and the MCP SDK.

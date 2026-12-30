@@ -45,7 +45,7 @@ Pulls the latest stable release on every invocation. To pin to a specific
 version (recommended for shared configs and CI), append `@<version>`:
 
 ```bash
-dnx GroupDocs.Annotation.Mcp@26.12.1 --yes
+dnx GroupDocs.Annotation.Mcp@26.12.2 --yes
 ```
 
 **Or install as a global dotnet tool:**
@@ -184,7 +184,7 @@ To lift the limits with a license file:
 ```
 
 > To pin to a specific version, replace `"GroupDocs.Annotation.Mcp"` with
-> `"GroupDocs.Annotation.Mcp@26.12.1"` in `args`. Pinning is recommended for
+> `"GroupDocs.Annotation.Mcp@26.12.2"` in `args`. Pinning is recommended for
 > shared / committed configs to avoid surprise upgrades.
 
 ## Usage with VS Code / GitHub Copilot
@@ -218,7 +218,7 @@ Alternatively, add manually to `.vscode/mcp.json`:
 ```
 
 > Same pinning rule as above — swap `"GroupDocs.Annotation.Mcp"` for
-> `"GroupDocs.Annotation.Mcp@26.12.1"` to lock to a specific release.
+> `"GroupDocs.Annotation.Mcp@26.12.2"` to lock to a specific release.
 
 ## Usage with Docker Compose
 

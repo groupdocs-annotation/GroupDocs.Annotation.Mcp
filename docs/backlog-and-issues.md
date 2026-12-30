@@ -4,7 +4,7 @@ Running list of ideas, planned work, and known limitations for the
 GroupDocs.Annotation MCP server. Grouped by topic. Terse on purpose — each line is
 a ticket, not an essay. `[ ]` = open, `[x]` = shipped (kept for context).
 
-**Current surface (26.12.1):** `add_annotation`, `get_annotations`, `update_annotation`,
+**Current surface (26.12.2):** `add_annotation`, `get_annotations`, `update_annotation`,
 `remove_annotations`, `add_reply`, `remove_replies`, `export_annotations`, `import_annotations`,
 `generate_pages_preview`, `get_document_info`.
 
@@ -19,7 +19,8 @@ control calls. A later validation round found **zero false positives**.
 `S#` = shared core (`GroupDocs.Mcp.Core`) · `M#` = this repo · `P#` = GroupDocs.Annotation library
 
 **Verdict: authoring and reading work well, but anything that edits an existing annotation fails,
-and preview is dead in the Linux image — so 4 of the 10 tools are unusable.**
+and preview is dead in the Linux image — so 4 of the 10 tools are unusable.** Editing works since
+26.12.2 (M1).
 
 ### Shared core — fixed once in `GroupDocs.Mcp.Core`, lands here on the next bump
 
@@ -33,7 +34,8 @@ Nothing to do in this repo for S1–S3 beyond re-testing after the Core bump.
 
 ### MCP wrapper — this repo
 
-- [ ] **M1** Editing any file in the output folder fails — **High**.
+- [x] **M1** Editing any file in the output folder fails — **High**. Fixed in 26.12.2 (changelog 011),
+      for `import_annotations` and `remove_replies` too.
       `remove_annotations`, `update_annotation` and `add_reply` all fail on files that
       `add_annotation` itself produced. The server still holds its own read stream when it saves
       back to the same path.
@@ -53,12 +55,23 @@ Nothing to do in this repo for S1–S3 beyond re-testing after the Core bump.
       dependency to the image; if it is Windows-only, **don't register the tool in Linux images**.
       Needs a word from the library team on which it is. Then add a per-tool smoke test to image CI
       so this class cannot ship again. **P1**
+      *Update 26.12.2:* with engine 26.12.0 previews work for DOCX, XLSX and pictures; PDF and PPTX
+      still fail. See also P4.
 - [ ] **M5** `get_document_info` never returns per-page sizes — **Info**. Other products in the
       family return per-page width/height. **P2**
 
 ### Product library — upstream
 
-None found beyond the `System.Drawing` dependency behind M2.
+The `System.Drawing` dependency behind M2. Found with engine 26.12.0 while fixing M1:
+
+- [ ] **P1** Removed annotations and replies can still be read in the file — **High**. The engine keeps
+      a history of all versions in the document properties or settings.
+- [ ] **P2** In PDF files, a removed highlight, underline or strikeout stays visible on the page — **Med**.
+- [ ] **P3** Word documents are saved without their password — **High**. The editing tools refuse to save
+      them; the copy that `add_annotation` makes has no password.
+- [ ] **P4** On Linux, PPTX files, pictures and Word documents with a point annotation cannot be changed
+      ("Unable to load shared library 'gdiplus.dll'") — **High**. The engine's .NET 10 build uses
+      System.Drawing.Common 9 for them, which works only on Windows. Same cause as M2.
 
 ---
 
@@ -82,23 +95,22 @@ None found beyond the `System.Drawing` dependency behind M2.
 
 ## Tools & functionality
 
-- [ ] **M1** fix the self-held file lock. **P1**
-- [ ] **M2** decide preview's fate on Linux — fix the image, or hide the tool. **P1**
+- [x] **M1** fix the self-held file lock (26.12.2).
+- [ ] **M2**, **P4** decide what to do about System.Drawing on Linux. **P1**
 - [ ] **M5** per-page sizes in `get_document_info`. **P2**
 - [ ] `delete_replies` / bulk annotation operations once M1 unblocks the edit path. **P2**
 
 ## Testing & CI
 
-- [ ] Regression test for M1: annotate → then remove/update/reply **on the produced file**. The
-      current suite never edits a produced file, which is why this shipped. **P1**
+- [x] Regression test for M1: annotate → then remove/update/reply **on the produced file**
+      (`InPlaceEditTests`, 26.12.2). The other tests mock the storage, which is why this shipped.
 - [ ] Add the two mandatory probes: the **`fileName`-only form**, and a **missing file** asserting
       the promised `Available files:` text. Today's oracle passes on the exact defect. **P1**
 - [ ] Add a `channel: [dnx, docker]` axis — the current matrix is dnx-only, which is exactly why
       M2 (a Linux-image defect) is invisible to CI while the Windows preview test passes. **P1**
 - [ ] Per-tool Linux smoke test in image CI. **P1**
 - [ ] Capture the server's stderr in the Linux leg to root-cause the unexpected shutdown. **P1**
-- [ ] `remove_replies` was untestable during the audit (blocked by M1) — cover it once M1 lands.
-      **P1**
+- [x] `remove_replies` was untestable during the audit (blocked by M1). Covered by `InPlaceEditTests`.
 - [ ] Fix the copy-pasted how-to in the Tests repo: it describes Sign/Verify classes from the
       Signature repo that do not exist here. **P2**
 

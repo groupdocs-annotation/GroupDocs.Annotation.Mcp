@@ -13,13 +13,13 @@
     }
   ],
   "name": "io.github.groupdocs-annotation/groupdocs-annotation-mcp",
-  "version": "26.12.1",
+  "version": "26.12.2",
   "packages": [
     {
       "registryType": "nuget",
       "registryBaseUrl": "https://api.nuget.org/v3/index.json",
       "identifier": "GroupDocs.Annotation.Mcp",
-      "version": "26.12.1",
+      "version": "26.12.2",
       "transport": {
         "type": "stdio"
       },

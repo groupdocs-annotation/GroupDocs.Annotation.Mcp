@@ -40,7 +40,7 @@ docker run --rm -i \
 
 ## Tags & environment
 
-- Tags: `latest` + an immutable version tag per release matching NuGet (e.g. `26.12.1`).
+- Tags: `latest` + an immutable version tag per release matching NuGet (e.g. `26.12.2`).
   Platforms: `linux/amd64`, `linux/arm64`. Also on GHCR: `ghcr.io/groupdocs-annotation/annotation-net-mcp`.
 - `GROUPDOCS_MCP_STORAGE_PATH` (default `/data`), `GROUPDOCS_MCP_OUTPUT_PATH` (optional),
   `GROUPDOCS_LICENSE_PATH` — mount your license and point at it to leave evaluation mode

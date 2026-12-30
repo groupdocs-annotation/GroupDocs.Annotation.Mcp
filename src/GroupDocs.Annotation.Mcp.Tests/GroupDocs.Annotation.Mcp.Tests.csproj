@@ -26,4 +26,9 @@
     <ProjectReference Include="..\GroupDocs.Annotation.Mcp\GroupDocs.Annotation.Mcp.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Files that InPlaceEditTests annotates -->
+    <Content Include="TestData\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

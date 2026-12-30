@@ -1,4 +1,4 @@
-# Generated install links - GroupDocs Annotation MCP (source: install/config.json, version 26.12.1)
+# Generated install links - GroupDocs Annotation MCP (source: install/config.json, version 26.12.2)
 
 Do not edit by hand; run `pwsh install/generate-install-links.ps1`.
 
