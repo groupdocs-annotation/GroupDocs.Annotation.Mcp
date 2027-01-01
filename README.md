@@ -110,7 +110,7 @@ the tool response. The simplest zero-setup option on Linux/macOS is the
 for production use.** Without one the server runs in **evaluation mode**:
 
 - Annotated output may carry evaluation watermarks.
-- A single server process can open at most **15 documents**; further calls fail with an evaluation-cap error until the server restarts.
+- Highlights, underlines and strikeouts cannot be added to PDF files. Areas, text fields, points and arrows can.
 
 There are two ways to license the server.
 

@@ -34,7 +34,7 @@ PDF, DOCX, XLSX, PPTX, JPEG, PNG, TIFF, and 50+ other document and image formats
 
 ## Licensing
 
-The MCP server is MIT; the underlying GroupDocs.Annotation engine requires a license for production use. Evaluation mode (no license): Annotated output may carry evaluation watermarks. A single server process can open at most 15 documents; further calls fail with an evaluation-cap error until the server restarts. Free 30-day temporary license: https://purchase.groupdocs.com/temporary-license/ — purchase: https://purchase.groupdocs.com/pricing/annotation/net
+The MCP server is MIT; the underlying GroupDocs.Annotation engine requires a license for production use. Evaluation mode (no license): Annotated output may carry evaluation watermarks. Highlights, underlines and strikeouts cannot be added to PDF files; areas, text fields, points and arrows can. Free 30-day temporary license: https://purchase.groupdocs.com/temporary-license/ — purchase: https://purchase.groupdocs.com/pricing/annotation/net
 
 ## Key links
 
