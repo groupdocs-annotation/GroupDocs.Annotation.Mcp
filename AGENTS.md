@@ -105,7 +105,7 @@ The following cross-product pitfalls were addressed at clone time and are alread
 
 ## Native-deps note
 
-On Linux, `System.Drawing.Common` (used by the engine to rasterise annotated pages and previews) requires `libgdiplus` + `libfontconfig1`. Because the engine renders text glyphs (annotation messages, baked-in comment text), `ttf-mscorefonts-installer` is also installed (with the debconf EULA accept + `fc-cache`) so Arial / Times New Roman etc. are discoverable. The `System.Drawing.EnableUnixSupport` runtime host config option is set in the csproj. `SkiaSharp.NativeAssets.Linux.NoDependencies` comes transitively from the engine (4.152.1, same version as managed SkiaSharp), so no csproj-level pin is needed.
+On Linux, `System.Drawing.Common` (used by the engine to rasterise annotated pages and previews) requires `libgdiplus` + `libfontconfig1`. Because the engine renders text glyphs (annotation messages, baked-in comment text), `ttf-mscorefonts-installer` is also installed (with the debconf EULA accept + `fc-cache`) so Arial / Times New Roman etc. are discoverable. The `System.Drawing.EnableUnixSupport` runtime host config option is set in the csproj. This works only with System.Drawing.Common 6, so the csproj references `GroupDocs.Annotation.Net60`, the .NET 6 build of the engine. Do not replace it with `GroupDocs.Annotation`: that brings the .NET 10 build with System.Drawing.Common 9, which works only on Windows. `SkiaSharp.NativeAssets.Linux.NoDependencies` comes transitively from the engine (4.152.1, same version as managed SkiaSharp), so no csproj-level pin is needed.
 
 ## House rules
 

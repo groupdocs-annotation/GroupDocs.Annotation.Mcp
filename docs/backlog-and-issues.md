@@ -19,8 +19,8 @@ control calls. A later validation round found **zero false positives**.
 `S#` = shared core (`GroupDocs.Mcp.Core`) · `M#` = this repo · `P#` = GroupDocs.Annotation library
 
 **Verdict: authoring and reading work well, but anything that edits an existing annotation fails,
-and preview is dead in the Linux image — so 4 of the 10 tools are unusable.** Editing works since
-26.12.2 (M1).
+and preview is dead in the Linux image — so 4 of the 10 tools are unusable.** Both work since
+26.12.2 (M1, M2).
 
 ### Shared core — fixed once in `GroupDocs.Mcp.Core`, lands here on the next bump
 
@@ -49,29 +49,29 @@ Nothing to do in this repo for S1–S3 beyond re-testing after the Core bump.
       *Fix:* read the input fully into memory (or close the resolver stream) before saving, or
       save to a temp file and swap.
       **P1 — one change unblocks 3 tools and the whole edit workflow.**
-- [ ] **M2** `generate_pages_preview` never works on Linux — **High**. 100% dead:
+- [x] **M2** `generate_pages_preview` never works on Linux — **High**. Fixed in 26.12.2 (changelog 011)
+      with the .NET 6 build of the engine, see P4.
+      100% dead:
       `System.Drawing.Common is not supported on non-Windows platforms`.
       *Fix:* if the library's preview API can run without `System.Drawing`, add the native
       dependency to the image; if it is Windows-only, **don't register the tool in Linux images**.
       Needs a word from the library team on which it is. Then add a per-tool smoke test to image CI
       so this class cannot ship again. **P1**
-      *Update 26.12.2:* with engine 26.12.0 previews work for DOCX, XLSX and pictures; PDF and PPTX
-      still fail. See also P4.
 - [ ] **M5** `get_document_info` never returns per-page sizes — **Info**. Other products in the
       family return per-page width/height. **P2**
 
 ### Product library — upstream
 
-The `System.Drawing` dependency behind M2. Found with engine 26.12.0 while fixing M1:
+Found with engine 26.12.0 while fixing M1 and M2:
 
 - [ ] **P1** Removed annotations and replies can still be read in the file — **High**. The engine keeps
       a history of all versions in the document properties or settings.
 - [ ] **P2** In PDF files, a removed highlight, underline or strikeout stays visible on the page — **Med**.
 - [ ] **P3** Word documents are saved without their password — **High**. The editing tools refuse to save
       them; the copy that `add_annotation` makes has no password.
-- [ ] **P4** On Linux, PPTX files, pictures and Word documents with a point annotation cannot be changed
-      ("Unable to load shared library 'gdiplus.dll'") — **High**. The engine's .NET 10 build uses
-      System.Drawing.Common 9 for them, which works only on Windows. Same cause as M2.
+- [ ] **P4** On Linux, pictures ("Out of memory") and DWG files cannot be annotated — **Med**. The .NET 8 and .NET 10 builds
+      of the engine fail there for more files and for previews, because they use System.Drawing.Common 8
+      and 9. Stay on the .NET 6 build (`GroupDocs.Annotation.Net60`) until they draw without it.
 
 ---
 
@@ -82,9 +82,8 @@ The `System.Drawing` dependency behind M2. Found with engine 26.12.0 while fixin
 - `export_annotations` → `import_annotations` via XML round-trips correctly into a clean document.
 - Password handling: correct password accepted; missing password gives a clear
   `PasswordProtectedFileException` message.
-- The engine (`Annotation.Net80` 26.6.0) depends on `Aspose.Drawing` and does **not** pull
-  `System.Drawing.Common` — so the Comparison Linux issue does not apply here. The preview path is
-  a separate, narrower problem (M2).
+- The engine (26.12.0) draws with `Aspose.Drawing` and with `System.Drawing.Common`: version 6 in the
+  .NET 6 build, which the server uses, 8 and 9 in the .NET 8 and .NET 10 builds (P4).
 - A `GdiPlusResolver` was tried for this class of issue and **made things worse** (registered on
   the wrong assembly *and* collided with System.Drawing's own resolver); reverted in 26.7.2.
   **Do not retry that approach** — changelog 004 documents it.
@@ -96,7 +95,7 @@ The `System.Drawing` dependency behind M2. Found with engine 26.12.0 while fixin
 ## Tools & functionality
 
 - [x] **M1** fix the self-held file lock (26.12.2).
-- [ ] **M2**, **P4** decide what to do about System.Drawing on Linux. **P1**
+- [x] **M2** previews on Linux (26.12.2).
 - [ ] **M5** per-page sizes in `get_document_info`. **P2**
 - [ ] `delete_replies` / bulk annotation operations once M1 unblocks the edit path. **P2**
 
